@@ -1,0 +1,52 @@
+// Turtle绘图：正方形
+
+speed(0);
+color("blue");
+pensize(2);
+
+// 方法1：循环画正方形
+var i = 0;
+while(i < 4){
+    forward(100);
+    right(90);
+    i = i + 1;
+}
+
+// 移动位置
+penup();
+goto(150, 0);
+pendown();
+
+// 方法2：填充正方形
+color("red");
+fillcolor("yellow");
+begin_fill();
+
+i = 0;
+while(i < 4){
+    forward(80);
+    right(90);
+    i = i + 1;
+}
+
+end_fill();
+
+// 再画一个
+penup();
+goto(-150, 0);
+pendown();
+
+color("green");
+fillcolor("lightgreen");
+begin_fill();
+
+i = 0;
+while(i < 4){
+    forward(80);
+    right(90);
+    i = i + 1;
+}
+
+end_fill();
+
+hideturtle();

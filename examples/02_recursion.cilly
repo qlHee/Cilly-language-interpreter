@@ -1,0 +1,75 @@
+// 递归示例
+
+// 1. 阶乘函数
+fun fact(n){
+    if(n < 1)
+        return 1;
+    else
+        return n * fact(n-1);
+}
+
+print("5! =", fact(5));
+print("10! =", fact(10));
+
+// 2. 斐波那契数列
+fun fib(n){
+    if(n <= 1)
+        return n;
+    else
+        return fib(n-1) + fib(n-2);
+}
+
+print("fib(10) =", fib(10));
+
+// 3. 牛顿迭代法求平方根
+fun sqrt(x){
+    fun abs(y){
+        if(y < 0)
+            return 0 - y;
+        else
+            return y;
+    }
+    
+    fun average(a, b){
+        return (a + b) / 2.0;
+    }
+    
+    fun improve(guess){
+        return average(guess, x / guess);
+    }
+    
+    fun is_good(guess){
+        return abs(x - guess * guess) < 0.0001;
+    }
+    
+    fun iter(guess){
+        if(is_good(guess))
+            return guess;
+        else
+            return iter(improve(guess));
+    }
+    
+    return iter(1.0);
+}
+
+print("sqrt(2) =", sqrt(2));
+print("sqrt(9) =", sqrt(9));
+
+// 4. 互递归：判断奇偶
+fun even(n){
+    if(n == 0)
+        return true;
+    else
+        return odd(n-1);
+}
+
+fun odd(n){
+    if(n == 0)
+        return false;
+    else
+        return even(n-1);
+}
+
+print("even(10) =", even(10));
+print("odd(10) =", odd(10));
+print("even(7) =", even(7));

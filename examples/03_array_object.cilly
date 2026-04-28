@@ -1,0 +1,59 @@
+// 数组和对象示例
+
+// 1. 数组基本操作
+var arr = [10, 20, 30, 40, 50];
+print("数组:", arr[0], arr[1], arr[2], arr[3], arr[4]);
+
+arr[0] = 100;
+print("修改后:", arr[0]);
+
+// 2. 简单对象
+var person = {
+    name: "张三",
+    age: 20,
+    city: "北京"
+};
+
+print("姓名:", person.name);
+print("年龄:", person.age);
+print("城市:", person.city);
+
+// 3. 带方法的对象
+var student = {
+    name: "李四",
+    scores: [85, 90, 78],
+    getAvg: fun(){
+        return (scores[0] + scores[1] + scores[2]) / 3;
+    },
+    getMax: fun(){
+        var max = scores[0];
+        if(scores[1] > max){
+            max = scores[1];
+        }
+        if(scores[2] > max){
+            max = scores[2];
+        }
+        return max;
+    }
+};
+
+print("学生:", student.name);
+print("成绩:", student.scores[0], student.scores[1], student.scores[2]);
+print("平均分:", student.getAvg());
+print("最高分:", student.getMax());
+
+// 4. 嵌套对象
+var company = {
+    name: "科技公司",
+    address: {
+        city: "上海",
+        street: "南京路"
+    },
+    employees: [
+        { name: "王五", role: "工程师" },
+        { name: "赵六", role: "设计师" }
+    ]
+};
+
+print("公司:", company.name);
+print("地址:", company.address.city, company.address.street);

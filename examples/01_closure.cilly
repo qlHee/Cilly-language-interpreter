@@ -1,0 +1,22 @@
+// 闭包示例：计数器
+// 演示闭包如何捕获外部变量
+
+fun mk_counter(i){
+    return fun(){
+        i = i + 1;
+        return i;
+    };
+}
+
+// 创建两个独立的计数器
+var c1 = mk_counter(0);
+var c2 = mk_counter(0);
+
+// c1和c2各自维护独立的状态
+print("c1调用3次:", c1(), c1(), c1());
+print("c2调用1次:", c2());
+print("c1再调用1次:", c1());
+
+// 创建一个从10开始的计数器
+var c3 = mk_counter(10);
+print("c3从10开始:", c3(), c3());

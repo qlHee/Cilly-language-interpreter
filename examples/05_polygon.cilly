@@ -1,0 +1,44 @@
+// Turtle绘图：多边形
+
+speed(0);
+
+// 通用多边形函数
+fun poly(n, size, c){
+    color(c);
+    var i = 0;
+    var angle = 360.0 / n;
+    while(i < n){
+        forward(size);
+        right(angle);
+        i = i + 1;
+    }
+}
+
+// 画三角形
+poly(3, 80, "red");
+
+// 移动位置画五边形
+penup();
+goto(150, 0);
+pendown();
+poly(5, 50, "green");
+
+// 移动位置画六边形
+penup();
+goto(-150, 0);
+pendown();
+poly(6, 40, "blue");
+
+// 画八边形
+penup();
+goto(0, 150);
+pendown();
+poly(8, 30, "purple");
+
+// 画十二边形（近似圆）
+penup();
+goto(0, -150);
+pendown();
+poly(12, 25, "orange");
+
+hideturtle();

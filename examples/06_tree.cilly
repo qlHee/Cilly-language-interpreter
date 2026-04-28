@@ -1,0 +1,56 @@
+// Turtle绘图：分形树
+// 展示递归的可视化应用
+
+speed(0);
+
+// 移动到起始位置
+penup();
+goto(0, -150);
+pendown();
+left(90);
+
+// 设置颜色
+color("brown");
+
+// 分形树参数
+var left_angle = 25;
+var right_angle = 25;
+var scale = 0.75;
+
+// 递归绘制分形树
+fun tree(len){
+    if (len < 5)
+        return;
+    
+    // 根据长度改变颜色
+    if(len > 40){
+        color("brown");
+        pensize(3);
+    } else if(len > 20){
+        color("green");
+        pensize(2);
+    } else {
+        color("lightgreen");
+        pensize(1);
+    }
+    
+    // 画树干
+    forward(len);
+    
+    // 画右分支
+    right(right_angle);
+    tree(len * scale);
+    
+    // 画左分支
+    left(right_angle + left_angle);
+    tree(len * scale);
+    
+    // 返回原位
+    right(left_angle);
+    backward(len);
+}
+
+// 开始绘制
+tree(80);
+
+hideturtle();
